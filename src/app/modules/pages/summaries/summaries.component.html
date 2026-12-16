@@ -1,1 +1,104 @@
-<p>summaries works!</p>
+<div class="summaries-page mt-3">
+    <header class="hero-panel mb-4">
+        <p class="eyebrow mb-2">Visão geral</p>
+        <h2 class="fs-2 mb-2">Resumo das movimentações</h2>
+        <p class="text-muted mb-0">Acompanhe suas entradas, saídas e gastos no período selecionado.</p>
+    </header>
+
+    <fieldset class="month-filter mb-4">
+        <legend>Selecionar meses</legend>
+        <div class="month-options">
+            <label>
+                <input type="checkbox" value="all" [checked]="allMonthsSelected"
+                    [disabled]="months.length === 0" (change)="changeMonth($event)">
+                Todos
+            </label>
+            @for (month of months; track month) {
+            <label>
+                <input type="checkbox" [value]="month" [checked]="selectedMonths.includes(month)"
+                    (change)="changeMonth($event)">
+                {{ formatMonth(month) }}
+            </label>
+            }
+        </div>
+    </fieldset>
+
+    @if (baseEntries.length === 0) {
+    <div class="alert alert-info" role="status">Ainda não há movimentações cadastradas.</div>
+    } @else if (entries.length === 0) {
+    <div class="alert alert-info" role="status">Selecione pelo menos um mês para ver o resumo.</div>
+    } @else {
+    @if (uncategorizedCount > 0) {
+    <div class="alert alert-warning" role="status">
+        {{ uncategorizedCount }} movimentação(ões) sem categoria cadastrada não foram incluídas nos totais financeiros e gráficos.
+    </div>
+    }
+    <section aria-label="Valores do período" class="summary-grid mb-4">
+        <article class="summary-card income-card">
+            <span>Entradas</span>
+            <strong>{{ formatCurrency(incomeTotal) }}</strong>
+        </article>
+        <article class="summary-card expense-card">
+            <span>Saídas</span>
+            <strong>{{ formatCurrency(expenseTotal) }}</strong>
+        </article>
+        <article class="summary-card balance-card">
+            <span>Saldo</span>
+            <strong>{{ formatCurrency(balance) }}</strong>
+        </article>
+        <article class="summary-card count-card">
+            <span>Movimentações</span>
+            <strong>{{ entries.length }}</strong>
+        </article>
+    </section>
+
+    <div class="chart-grid">
+        <section class="chart-card monthly-chart">
+            <h3>Entradas e saídas por mês</h3>
+            <p class="chart-description">Comparação dos valores nos meses selecionados.</p>
+            <div class="legend"><span class="income-dot"></span> Entradas <span class="expense-dot"></span> Saídas</div>
+            @for (month of monthlyChart; track month.month) {
+            <div class="month-row">
+                <strong>{{ month.label }}</strong>
+                <div class="month-bars">
+                    <div class="chart-line">
+                        <div class="bar-track"><div class="bar income-bar" [style.width.%]="month.incomeWidth"></div></div>
+                        <span>Entrada: {{ formatCurrency(month.income) }}</span>
+                    </div>
+                    <div class="chart-line">
+                        <div class="bar-track"><div class="bar expense-bar" [style.width.%]="month.expenseWidth"></div></div>
+                        <span>Saída: {{ formatCurrency(month.expense) }}</span>
+                    </div>
+                </div>
+            </div>
+            }
+        </section>
+
+        <section class="chart-card" id="chart-by-category">
+            <h3>Saídas por categoria</h3>
+            <p class="chart-description">Distribuição dos gastos por categoria.</p>
+            @for (item of categoryChart; track item.id) {
+            <div class="chart-item">
+                <div class="chart-label"><span>{{ item.name }}</span><strong>{{ formatCurrency(item.total) }}</strong></div>
+                <div class="bar-track"><div class="bar" [style.width.%]="item.width" [style.background-color]="item.color"></div></div>
+            </div>
+            } @empty {
+            <p class="empty-chart">Nenhuma saída no período selecionado.</p>
+            }
+        </section>
+
+        <section class="chart-card" id="chart-by-tag">
+            <h3>Saídas por tag</h3>
+            <p class="chart-description">Uma movimentação pode aparecer em mais de uma tag.</p>
+            @for (item of tagChart; track item.id) {
+            <div class="chart-item">
+                <div class="chart-label"><span>{{ item.name }}</span><strong>{{ formatCurrency(item.total) }}</strong></div>
+                <div class="bar-track"><div class="bar" [style.width.%]="item.width" [style.background-color]="item.color"></div></div>
+            </div>
+            } @empty {
+            <p class="empty-chart">Nenhuma saída com tag no período selecionado.</p>
+            }
+        </section>
+    </div>
+    }
+</div>

@@ -1,0 +1,224 @@
+.summaries-page {
+  padding-bottom: 2rem;
+}
+
+.hero-panel {
+  padding: 1.5rem;
+  border: 1px solid rgba(33, 37, 41, 0.08);
+  border-radius: 0.5rem;
+  background: radial-gradient(circle at top right, rgba(25, 135, 84, 0.14), transparent 34%),
+    linear-gradient(135deg, rgba(248, 249, 250, 0.95), rgba(233, 236, 239, 0.92));
+}
+
+.eyebrow {
+  color: #198754;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.month-filter {
+  padding: 1rem 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+}
+
+.month-filter legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.month-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.month-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.month-options input {
+  accent-color: #198754;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.5rem;
+  color: #fff;
+}
+
+.summary-card span {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary-card strong {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.income-card {
+  background: linear-gradient(135deg, #157347, #198754);
+}
+
+.expense-card {
+  background: linear-gradient(135deg, #a61e4d, #dc3545);
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #0d6efd, #3d8bfd);
+}
+
+.count-card {
+  background: linear-gradient(135deg, #343a40, #59636d);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.chart-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.chart-description,
+.empty-chart {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.monthly-chart {
+  grid-column: 1 / -1;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+
+.income-dot,
+.expense-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+}
+
+.income-dot,
+.income-bar {
+  background-color: #198754;
+}
+
+.expense-dot,
+.expense-bar {
+  background-color: #dc3545;
+}
+
+.expense-dot {
+  margin-left: 0.75rem;
+}
+
+.month-row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.month-row>strong {
+  font-size: 0.9rem;
+}
+
+.month-bars {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.chart-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, auto);
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.chart-item {
+  margin-top: 1rem;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.chart-label span {
+  overflow-wrap: anywhere;
+}
+
+.bar-track {
+  height: 0.65rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #e9ecef;
+}
+
+.bar {
+  height: 100%;
+  border-radius: inherit;
+}
+
+@media (max-width: 767px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monthly-chart {
+    grid-column: auto;
+  }
+
+  .month-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
